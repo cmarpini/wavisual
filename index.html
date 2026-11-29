@@ -11,7 +11,8 @@
       <header class="site-header">
         <h1>Wavisual</h1>
         <p class="lede">
-          Visualize a diferença entre comprimento de onda e frequência,<br> do ultravioleta (UV) ao infravermelho (IR).
+          Visualize a diferença entre comprimento de onda (λ) e frequência (f),<br>
+          do ultravioleta (UV) ao infravermelho (IR).
         </p>
       </header>
 
@@ -19,7 +20,16 @@
         <section class="panel spectrum-panel" aria-labelledby="spectrum-title">
           <div class="spectrum-label">
             <label id="spectrum-title" for="wavelength">Espectro UV–visível–IR</label>
-            <!-- <span class="spectrum-hint" id="spectrum-hint">UV → visível → IR</span> -->
+            <button
+              type="button"
+              id="spectrum-sort"
+              class="spectrum-sort"
+              aria-pressed="false"
+              aria-controls="spectrum wavelength"
+              aria-label="Ordenar espectro por frequência"
+            >
+              Ordenar por frequência
+            </button>
           </div>
           <div class="spectrum-control">
             <canvas id="spectrum" aria-hidden="true"></canvas>
@@ -42,22 +52,7 @@
           <div class="spectrum-axis" aria-hidden="true">
             <span class="axis-uv">UV</span>
             <span class="axis-vis">visível</span>
-            <span class="axis-iv">IV</span>
-          </div>
-          <div class="spectrum-scale-row">
-            <p class="spectrum-scale-note">
-              Escala em log₁₀ da frequência (f = c/λ).
-            </p>
-            <button
-              type="button"
-              id="spectrum-sort"
-              class="spectrum-sort"
-              aria-pressed="false"
-              aria-controls="spectrum wavelength"
-              aria-label="Ordenar espectro por frequência"
-            >
-              Ordenar por frequência
-            </button>
+            <span class="axis-iv">IR</span>
           </div>
         </section>
 
@@ -68,14 +63,15 @@
             <div class="swatch" role="img" aria-label="Amostra da cor correspondente ao comprimento de onda escolhido"></div>
             <div class="readings">
               <div class="reading">
-                <p class="reading-label" id="lambda-label">Comprimento de onda (λ)</p>
+                <p class="reading-label" id="lambda-label">Comprimento de onda</p>
                 <p class="reading-value" aria-labelledby="lambda-label">
                   <span class="value" id="lambda-value">550</span>
                   <span class="unit">nm</span>
+                  <span class="hz-note" id="lambda-meters">5,50×10⁻⁷ m</span>
                 </p>
               </div>
               <div class="reading">
-                <p class="reading-label" id="freq-label">Frequência (f)</p>
+                <p class="reading-label" id="freq-label">Frequência</p>
                 <p class="reading-value" aria-labelledby="freq-label">
                   <span class="value" id="freq-thz">545,1</span>
                   <span class="unit">THz</span>
@@ -85,7 +81,8 @@
             </div>
             <p class="physics-note">
               Frequência e comprimento de onda são <strong>inversos</strong>:
-              <strong>f = c / λ</strong>. Quanto menor o comprimento de onda, maior a frequência.
+              <strong>f = c / λ</strong>.<br>
+              Quanto menor o comprimento de onda, maior a frequência.
             </p>
           </section>
 
@@ -94,6 +91,25 @@
             <div class="wave-wrap">
               <canvas id="wave" aria-label="Seno animado cujo período espacial cresce com λ e cuja oscilação fica mais rápida com f"></canvas>
             </div>
+            <div class="brightness-control">
+              <label for="brightness">Brilho</label>
+              <input
+                id="brightness"
+                type="range"
+                min="0"
+                max="100"
+                value="100"
+                step="1"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+                aria-valuetext="100%"
+              />
+              <span id="brightness-value" class="brightness-value" aria-hidden="true">100%</span>
+            </div>
+            <p class="physics-note">
+              A intensidade (brilho) altera a amplitude da onda (número de fótons), mas não altera sua frequência ou cor espectral.
+            </p>
           </section>
         </div>
       </main>
